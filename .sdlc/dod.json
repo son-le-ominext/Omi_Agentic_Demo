@@ -1,0 +1,116 @@
+{
+  "default_checks": [
+    {
+      "name": "tests",
+      "cmd": "pytest -q",
+      "family": "tests",
+      "required": true
+    },
+    {
+      "name": "lint",
+      "cmd": "ruff check .",
+      "family": "consistency",
+      "required": true
+    },
+    {
+      "name": "types",
+      "cmd": "mypy .",
+      "family": "consistency",
+      "required": true
+    }
+  ],
+  "phases": {
+    "01-requirements": {
+      "checks": [
+        {
+          "name": "requirements-substantive",
+          "cmd": "python3 -c \"from pathlib import Path; import re, sys; t=Path('docs/sdlc/01-requirements/requirements.md').read_text(encoding='utf-8'); r=len(re.findall(r'^## REQ-\\\\d+', t, re.M)); n=len(re.findall(r'^## NFR-\\\\d+', t, re.M)); print(f'REQ={r} NFR={n}'); sys.exit(0 if r>=1 and n>=1 and len(t)>=80 else 1)\"",
+          "family": "consistency",
+          "required": true
+        }
+      ]
+    },
+    "02-design": {
+      "checks": [
+        {
+          "name": "design-substantive",
+          "cmd": "python3 -c \"from pathlib import Path; import re, sys; b=Path('docs/sdlc/02-design/basic-design.md').read_text(encoding='utf-8'); d=Path('docs/sdlc/02-design/detailed-design.md').read_text(encoding='utf-8'); n=len(re.findall(r'DSN-\\\\d+', b+d)); print(f'DSN_mentions={n}'); sys.exit(0 if n>=1 and len(b)>=80 and len(d)>=80 else 1)\"",
+          "family": "consistency",
+          "required": true
+        }
+      ]
+    },
+    "03-build": {
+      "checks": [
+        {
+          "name": "tests",
+          "cmd": ".venv/bin/pytest -q --cov=app --cov-fail-under=80",
+          "family": "tests",
+          "required": true
+        },
+        {
+          "name": "lint",
+          "cmd": ".venv/bin/ruff check app tests",
+          "family": "consistency",
+          "required": true
+        },
+        {
+          "name": "types",
+          "cmd": ".venv/bin/mypy app",
+          "family": "consistency",
+          "required": true
+        }
+      ]
+    },
+    "04-integration-test": {
+      "checks": [
+        {
+          "name": "integration",
+          "cmd": "pytest -q tests/integration",
+          "family": "tests",
+          "required": true
+        },
+        {
+          "name": "regression",
+          "cmd": "pytest -q",
+          "family": "tests",
+          "required": true
+        },
+        {
+          "name": "lint",
+          "cmd": "ruff check .",
+          "family": "consistency",
+          "required": true
+        },
+        {
+          "name": "types",
+          "cmd": "mypy app",
+          "family": "consistency",
+          "required": true
+        }
+      ]
+    },
+    "05-uat-delivery": {
+      "checks": [
+        {
+          "name": "regression",
+          "cmd": "pytest -q",
+          "family": "tests",
+          "required": true
+        },
+        {
+          "name": "lint",
+          "cmd": "ruff check .",
+          "family": "consistency",
+          "required": true
+        },
+        {
+          "name": "types",
+          "cmd": "mypy app",
+          "family": "consistency",
+          "required": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "phase": "02-design",
+  "root": "/Users/ominext/Documents/Omi_Agentic_Demo",
+  "generated_at": "2026-08-13T03:14:03+00:00",
+  "check_source": "config:/Users/ominext/Documents/Omi_Agentic_Demo/.sdlc/dod.json",
+  "summary": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "unavailable": 0,
+    "blocking": [],
+    "verdict": "PASS"
+  },
+  "checks": [
+    {
+      "name": "design-substantive",
+      "cmd": "python3 -c \"from pathlib import Path; import re, sys; b=Path('docs/sdlc/02-design/basic-design.md').read_text(encoding='utf-8'); d=Path('docs/sdlc/02-design/detailed-design.md').read_text(encoding='utf-8'); n=len(re.findall(r'DSN-\\\\d+', b+d)); print(f'DSN_mentions={n}'); sys.exit(0 if n>=1 and len(b)>=80 and len(d)>=80 else 1)\"",
+      "family": "consistency",
+      "required": true,
+      "status": "passed",
+      "exit_code": 0,
+      "duration_s": 0.02,
+      "output_tail": "DSN_mentions=31"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "phase": "01-requirements",
+  "root": "/Users/ominext/Documents/Omi_Agentic_Demo",
+  "generated_at": "2026-08-13T03:04:30+00:00",
+  "check_source": "config:/Users/ominext/Documents/Omi_Agentic_Demo/.sdlc/dod.json",
+  "summary": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "unavailable": 0,
+    "blocking": [],
+    "verdict": "PASS"
+  },
+  "checks": [
+    {
+      "name": "requirements-substantive",
+      "cmd": "python3 -c \"from pathlib import Path; import re, sys; t=Path('docs/sdlc/01-requirements/requirements.md').read_text(encoding='utf-8'); r=len(re.findall(r'^## REQ-\\\\d+', t, re.M)); n=len(re.findall(r'^## NFR-\\\\d+', t, re.M)); print(f'REQ={r} NFR={n}'); sys.exit(0 if r>=1 and n>=1 and len(t)>=80 else 1)\"",
+      "family": "consistency",
+      "required": true,
+      "status": "passed",
+      "exit_code": 0,
+      "duration_s": 0.03,
+      "output_tail": "REQ=7 NFR=3"
+    }
+  ]
+}

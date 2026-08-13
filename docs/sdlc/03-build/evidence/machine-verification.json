@@ -1,0 +1,46 @@
+{
+  "phase": "03-build",
+  "root": "/Users/ominext/Documents/Omi_Agentic_Demo",
+  "generated_at": "2026-08-13T03:22:03+00:00",
+  "check_source": "config:/Users/ominext/Documents/Omi_Agentic_Demo/.sdlc/dod.json",
+  "summary": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "unavailable": 0,
+    "blocking": [],
+    "verdict": "PASS"
+  },
+  "checks": [
+    {
+      "name": "tests",
+      "cmd": ".venv/bin/pytest -q --cov=app --cov-fail-under=80",
+      "family": "tests",
+      "required": true,
+      "status": "passed",
+      "exit_code": 0,
+      "duration_s": 0.6,
+      "output_tail": "....................                                                     [100%]\n=============================== warnings summary ===============================\n.venv/lib/python3.14/site-packages/fastapi/testclient.py:1\n  /Users/ominext/Documents/Omi_Agentic_Demo/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================================ tests coverage ================================\n_______________ coverage: platform darwin, python 3.14.4-final-0 _______________\n\nName                      Stmts   Miss Branch BrPart  Cover   Missing\n---------------------------------------------------------------------\napp/db.py                    41      8      4      1    80%   29->33, 54-62\napp/errors.py                14      0      0      0   100%\napp/main.py                  14      0      0      0   100%\napp/models.py                12      0      0      0   100%\napp/repository.py            23      0      0      0   100%\napp/routers/__init__.py       0      0      0      0   100%\napp/routers/tasks.py         25      0      0      0   100%\napp/schemas.py               19      1      4      1    91%   17\napp/service.py               24      0      4      0   100%\n---------------------------------------------------------------------\nTOTAL                       172      9     12      2    94%\nRequired test coverage of 80% reached. Total coverage: 94.02%\n20 passed, 1 warning in 0.12s"
+    },
+    {
+      "name": "lint",
+      "cmd": ".venv/bin/ruff check app tests",
+      "family": "consistency",
+      "required": true,
+      "status": "passed",
+      "exit_code": 0,
+      "duration_s": 0.04,
+      "output_tail": "\u001b[1;32mAll checks passed!\u001b[0m"
+    },
+    {
+      "name": "types",
+      "cmd": ".venv/bin/mypy app",
+      "family": "consistency",
+      "required": true,
+      "status": "passed",
+      "exit_code": 0,
+      "duration_s": 0.16,
+      "output_tail": "pyproject.toml: note: unused section(s): module = ['tests.*']\nSuccess: no issues found in 10 source files"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Test Cases (IT / ST)
+
+_Placeholder — filled in Phase 04 after G3 approval._

@@ -1,0 +1,11 @@
+{
+  "phase": "01-requirements",
+  "root": "/Users/ominext/Documents/Omi_Agentic_Demo",
+  "generated_at": "2026-08-13T03:04:30+00:00",
+  "summary": {
+    "findings": 0,
+    "by_type": {},
+    "verdict": "PASS"
+  },
+  "findings": []
+}

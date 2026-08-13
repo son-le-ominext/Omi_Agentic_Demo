@@ -1,0 +1,13 @@
+{
+  "phase": "02-design",
+  "root": "/Users/ominext/Documents/Omi_Agentic_Demo",
+  "rtm": "/Users/ominext/Documents/Omi_Agentic_Demo/docs/sdlc/01-requirements/traceability.md",
+  "generated_at": "2026-08-13T03:14:03+00:00",
+  "summary": {
+    "rows": 10,
+    "gaps": 0,
+    "by_type": {},
+    "verdict": "PASS"
+  },
+  "gaps": []
+}
